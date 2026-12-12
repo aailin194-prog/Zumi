@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZUMI — Сюрприз-боксы и скупы в Бишкеке</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            cherry: {
+              DEFAULT: '#C84B70',
+              dark: '#B33B5E',
+              soft: '#FBE8EE',
+            },
+            cream: {
+              DEFAULT: '#FFF8F5',
+              warm: '#FDF0EC',
+            },
+            berry: {
+              DEFAULT: '#2D1F24',
+              muted: '#6E555E',
+            },
+            whatsapp: {
+              DEFAULT: '#1EBE5D',
+              dark: '#169C4B',
+            }
+          },
+          boxShadow: {
+            cherry: '0 12px 28px -8px rgba(200, 75, 112, 0.36)',
+            soft: '0 12px 30px -10px rgba(45, 31, 36, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    button, a {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-cream text-berry font-sans antialiased selection:bg-cherry/20 selection:text-cherry-dark overflow-x-hidden">
+
+  <!-- Верхняя полоска -->
+  <div class="bg-cream-warm border-b border-cherry/10 py-2 px-4 text-center text-xs sm:text-sm font-medium text-berry-muted">
+    Маленькие радости. Большой сюрприз. <span class="text-cherry" aria-hidden="true">♡</span>
+  </div>
+
+  <!-- Липкая шапка сайта -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-cherry/10">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="inline-flex items-center gap-2 select-none focus:outline-none">
+        <span class="font-serif text-3xl font-extrabold tracking-tight text-cherry">ZUMI</span>
+        <span class="text-[11px] font-semibold text-berry-muted bg-cream-warm border border-cherry/15 px-2.5 py-0.5 rounded-full">
+          Бишкек
+        </span>
+      </a>
+
+      <button
+        type="button"
+        onclick="window.zumiScrollToBuilder()"
+        class="inline-flex items-center gap-1.5 rounded-full bg-cherry hover:bg-cherry-dark active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 shadow-cherry transition-all cursor-pointer"
+      >
+        <span>Собрать бокс</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-cherry mb-3">
+          ПОДАРОК, КОТОРЫЙ НЕВОЗМОЖНО ПОВТОРИТЬ
+        </p>
+
+        <h1 class="text-[30px] sm:text-5xl font-extrabold leading-[1.12] tracking-tight text-cherry">
+          Маленький сюрприз для хорошего настроения
+          <span class="block text-berry mt-1">Для себя или в подарок</span>
+        </h1>
+
+        <p class="mt-4 max-w-md mx-auto text-sm sm:text-base leading-relaxed text-berry-muted font-medium">
+          Вы выбираете формат и любимые цвета. Мы собираем бокс, который удивит.
+        </p>
+
+        <!-- Главная CTA-кнопка -->
+        <div class="mt-6">
+          <button
+            type="button"
+            onclick="window.zumiScrollToBuilder()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-cherry hover:bg-cherry-dark active:scale-[0.98] text-white text-base font-bold px-8 py-4 shadow-cherry transition-all cursor-pointer"
+          >
+            <span>Собрать свой ZUMI</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Кнопка «Как рождается сюрприз» -->
+        <div class="mt-4">
+          <button
+            type="button"
+            onclick="window.zumiOpenStoryModal()"
+            class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-berry-muted hover:text-berry py-2 px-3 rounded-full transition-colors cursor-pointer"
+          >
+            <span class="w-8 h-8 rounded-full bg-white border border-cherry/25 text-cherry flex items-center justify-center shadow-sm">
+              ▶
+            </span>
+            <span>Как рождается сюрприз</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Витрина в начале с иллюстрацией открытого бокса и 3 палитрами -->
+      <div class="max-w-lg mx-auto mt-7 relative">
+        <!-- Плавающий бейдж (pointer-events-none, чтобы не перекрывать клики) -->
+        <div
+          class="float-slow pointer-events-none select-none z-10 absolute -top-3 right-2 sm:-right-2 bg-white border border-cherry/20 text-berry rounded-2xl px-3.5 py-2 shadow-soft text-xs sm:text-sm font-bold"
+        >
+          Что попадётся вам? <span class="text-cherry">♡</span>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-b from-white to-cream-warm border border-cherry/15 p-4 sm:p-5 shadow-soft overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-berry-muted">
+              Пример готового бокса
+            </span>
+            <span id="showcasePresetBadge" class="text-[11px] font-bold text-cherry bg-cherry-soft px-2.5 py-0.5 rounded-full transition-colors">
+              Вишнёвый латте
+            </span>
+          </div>
+
+          <svg viewBox="0 0 560 355" class="w-full h-auto select-none pointer-events-none" role="img" aria-label="Открытая коробка ZUMI с веточками, блокнотом, косметичкой, ручками, стикерпаком, зеркальцем и золотой ложкой-скупом">
+            <defs>
+              <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="lidStop1" offset="0%" stop-color="#FBE8EE" />
+                <stop id="lidStop2" offset="100%" stop-color="#F3C1D0" />
+              </linearGradient>
+              <linearGradient id="boxBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="bodyStop1" offset="0%" stop-color="#F8D7E2" />
+                <stop id="bodyStop2" offset="100%" stop-color="#ECA6BC" />
+              </linearGradient>
+              <linearGradient id="goldScoop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="55%" stop-color="#D99B26" />
+                <stop offset="100%" stop-color="#9A6712" />
+              </linearGradient>
+              <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="65%" stop-color="#F8DCE3" />
+                <stop offset="100%" stop-color="#D49AA9" />
+              </radialGradient>
+            </defs>
+
+            <ellipse id="boxShadowEl" cx="280" cy="326" rx="205" ry="18" fill="#C84B70" opacity="0.11" />
+
+            <!-- Крышка бокса -->
+            <path id="boxLidMain" d="M112 22 L448 22 L472 138 L88 138 Z" fill="url(#lidGrad)" stroke="#DF9BB0" stroke-width="2" />
+            <path id="boxLidFold" d="M88 138 L472 138 L472 152 L88 152 Z" fill="#E38FA8" />
+
+            <!-- Декоративные веточки внутри крышки -->
+            <g id="lidBotanicals" stroke="#C84B70" stroke-width="1.6" fill="none" opacity="0.58" stroke-linecap="round">
+              <path d="M118 122 Q132 86 156 54" />
+              <ellipse cx="131" cy="96" rx="7" ry="3.5" transform="rotate(-35 131 96)" fill="#F472B6" stroke="none" />
+              <ellipse cx="145" cy="76" rx="7" ry="3.5" transform="rotate(-25 145 76)" fill="#F472B6" stroke="none" />
+              <circle cx="159" cy="50" r="3.5" fill="#C84B70" stroke="none" />
+
+              <path d="M442 122 Q428 86 404 54" />
+              <ellipse cx="429" cy="96" rx="7" ry="3.5" transform="rotate(35 429 96)" fill="#F472B6" stroke="none" />
+              <ellipse cx="415" cy="76" rx="7" ry="3.5" transform="rotate(25 415 76)" fill="#F472B6" stroke="none" />
+              <circle cx="401" cy="50" r="3.5" fill="#C84B70" stroke="none" />
+            </g>
+
+            <!-- Логотип внутри крышки -->
+            <text id="lidLogoText" x="280" y="94" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="33" fill="#C84B70" letter-spacing="1.2">
+              ZUMI
+            </text>
+
+            <!-- Бумага тишью -->
+            <path id="tissuePaper" d="M98 156 Q158 124 220 152 Q280 120 340 152 Q402 124 462 156 L452 212 L108 212 Z" fill="#FFFDFB" stroke="#F2C1CE" stroke-width="1.5" />
+
+            <!-- Стикерпак -->
+            <g transform="translate(216, 118) rotate(-2)">
+              <rect id="stickerCard" x="0" y="0" width="76" height="94" rx="10" fill="#FFF7ED" stroke="#F3C6D3" stroke-width="1.8" />
+              <circle id="stickerDot1" cx="24" cy="24" r="9" fill="#C84B70" opacity="0.85" />
+              <path d="M52 17 L55 24 L62 25 L56 30 L58 37 L52 33 L46 37 L48 30 L42 25 L49 24 Z" fill="#FBBF24" />
+              <rect id="stickerTag" x="16" y="44" width="44" height="14" rx="7" fill="#FBCFE8" />
+            </g>
+
+            <!-- Блокнот на спирали -->
+            <g transform="translate(132, 134) rotate(-8)">
+              <rect id="notebookCover" x="0" y="0" width="104" height="128" rx="11" fill="#FFF3F6" stroke="#E3A1B3" stroke-width="2" />
+              <circle id="nbDot1" cx="34" cy="36" r="6.5" fill="#C84B70" opacity="0.72" />
+              <circle id="nbDot2" cx="70" cy="48" r="5.5" fill="#D97706" opacity="0.72" />
+              <circle id="nbDot3" cx="48" cy="80" r="7.5" fill="#F472B6" opacity="0.75" />
+              <rect x="24" y="98" width="56" height="12" rx="6" fill="#FFFFFF" opacity="0.85" />
+              <g fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round">
+                <path d="M-4 14 Q4 10 4 18" />
+                <path d="M-4 32 Q4 28 4 36" />
+                <path d="M-4 50 Q4 46 4 54" />
+                <path d="M-4 68 Q4 64 4 72" />
+                <path d="M-4 86 Q4 82 4 90" />
+                <path d="M-4 104 Q4 100 4 108" />
+              </g>
+            </g>
+
+            <!-- Гелевые ручки -->
+            <g transform="translate(246, 128) rotate(11)">
+              <rect id="pen1Body" x="0" y="8" width="11" height="86" rx="5.5" fill="#F472B6" />
+              <circle id="pen1Top" cx="5.5" cy="7" r="7.5" fill="#C84B70" />
+              <rect id="pen2Body" x="16" y="14" width="11" height="82" rx="5.5" fill="#FDE68A" />
+              <circle id="pen2Top" cx="21.5" cy="12" r="7" fill="#D97706" />
+            </g>
+
+            <!-- Компактное зеркальце -->
+            <g transform="translate(366, 128) rotate(9)">
+              <circle id="mirrorOuter" cx="28" cy="28" r="26" fill="#FCE7F3" stroke="#E3A1B3" stroke-width="2" />
+              <circle cx="28" cy="28" r="19" fill="#FFFFFF" opacity="0.9" />
+              <path d="M18 22 L30 14 M22 32 L36 22" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Плюшевая косметичка -->
+            <g transform="translate(274, 164) rotate(5)">
+              <rect id="pouchBody" x="0" y="0" width="136" height="84" rx="22" fill="#FBE8EE" stroke="#E09AB0" stroke-width="2" />
+              <path id="pouchZipper" d="M16 14 Q68 23 120 14" fill="none" stroke="#C84B70" stroke-width="2.2" stroke-dasharray="4 3" />
+              <path id="pouchHeart" d="M68 54 C68 54 54 44 54 35 C54 30 58 27 62 27 C64.5 27 66.8 29 68 31 C69.2 29 71.5 27 74 27 C78 27 82 30 82 35 C82 44 68 54 68 54 Z" fill="#C84B70" opacity="0.78" />
+            </g>
+
+            <!-- Корпус коробки -->
+            <path id="boxBodyMain" d="M92 186 L468 186 L450 302 L110 302 Z" fill="url(#boxBodyGrad)" stroke="#DC8EA5" stroke-width="2" />
+            <rect id="boxBodyRim" x="88" y="180" width="384" height="14" rx="7" fill="#FAD0DC" stroke="#DC8EA5" stroke-width="1.5" />
+
+            <!-- Логотип на коробке -->
+            <text id="bodyLogoText" x="280" y="254" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="37" fill="#C84B70" letter-spacing="1.5">
+              ZUMI
+            </text>
+
+            <!-- Золотая ложка-скуп -->
+            <g transform="translate(92, 294) rotate(-5)">
+              <rect x="0" y="10" width="132" height="9" rx="4.5" fill="url(#goldScoop)" />
+              <ellipse cx="148" cy="14.5" rx="24" ry="13.5" fill="url(#goldScoop)" stroke="#B87E14" stroke-width="1.5" />
+            </g>
+
+            <!-- Россыпь бусин вокруг -->
+            <circle cx="80" cy="312" r="9.5" fill="url(#pearlGrad)" />
+            <circle id="beadAccent1" cx="264" cy="316" r="8.5" fill="#C84B70" />
+            <circle cx="298" cy="314" r="9.5" fill="url(#pearlGrad)" />
+            <circle id="beadAccent2" cx="332" cy="318" r="8" fill="#F9A8D4" />
+            <circle cx="364" cy="313" r="8.5" fill="url(#pearlGrad)" />
+            <circle id="beadAccent3" cx="446" cy="310" r="9.5" fill="#E38FA8" />
+          </svg>
+
+          <!-- Переключатели 3 примеров палитры с прямыми onclick -->
+          <div class="mt-3 pt-3 border-t border-cherry/10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Примеры готовых боксов">
+            <button
+              type="button"
+              data-preset="cherryLatte"
+              onclick="window.zumiSelectPreset('cherryLatte')"
+              class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-cherry bg-cherry-soft text-cherry shadow-sm transition-all cursor-pointer"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C84B70]"></span>
+              <span>Вишнёвый латте</span>
+            </button>
+
+            <button
+              type="button"
+              data-preset="softLavender"
+              onclick="window.zumiSelectPreset('softLavender')"
+              class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-cherry/15 bg-white text-berry-muted hover:text-berry transition-all cursor-pointer"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#9F7AEA]"></span>
+              <span>Нежная лаванда</span>
+            </button>
+
+            <button
+              type="button"
+              data-preset="strawberryCream"
+              onclick="window.zumiSelectPreset('strawberryCream')"
+              class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-cherry/15 bg-white text-berry-muted hover:text-berry transition-all cursor-pointer"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F472B6]"></span>
+              <span>Клубничный крем</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок «Как это работает» в 3 шага -->
+    <section class="py-9 sm:py-11 px-4 sm:px-6 bg-cream-warm border-y border-cherry/10">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-center text-xl sm:text-2xl font-extrabold text-berry mb-6">
+          Как это работает
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-cherry/15 shadow-soft flex sm:flex-col items-center sm:text-center gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-cherry-soft text-cherry font-extrabold text-sm flex items-center justify-center shrink-0">
+              1
+            </span>
+            <div>
+              <div class="font-bold text-sm sm:text-base text-berry">Выбери формат</div>
+              <p class="text-xs text-berry-muted mt-1">Бокс S/M/L, скуп по ложкам или детский набор</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-cherry/15 shadow-soft flex sm:flex-col items-center sm:text-center gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-cherry-soft text-cherry font-extrabold text-sm flex items-center justify-center shrink-0">
+              2
+            </span>
+            <div>
+              <div class="font-bold text-sm sm:text-base text-berry">Укажи любимые цвета</div>
+              <p class="text-xs text-berry-muted mt-1">До 3 оттенков или на вкус команды ZUMI</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-cherry/15 shadow-soft flex sm:flex-col items-center sm:text-center gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-cherry-soft text-cherry font-extrabold text-sm flex items-center justify-center shrink-0">
+              3
+            </span>
+            <div>
+              <div class="font-bold text-sm sm:text-base text-berry">Оформи в WhatsApp</div>
+              <p class="text-xs text-berry-muted mt-1">Готовый заказ сразу откроется в чате</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Конструктор боксов -->
+    <section id="builder" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-7">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em] text-cherry bg-cherry-soft px-3.5 py-1 rounded-full mb-2">
+            Конструктор ZUMI
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-berry tracking-tight">
+            Соберите свой бокс
+          </h2>
+          <p class="mt-1.5 text-sm text-berry-muted">
+            Выберите категорию, оттенки и способ получения в Бишкеке
+          </p>
+        </div>
+
+        <!-- Шаг 1: Категория и формат -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-cherry/15 shadow-soft mb-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-berry mb-4">
+            Шаг 1. Категория и формат
+          </h3>
+
+          <!-- Три отдельные вкладки категорий -->
+          <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-cream-warm border border-cherry/10 mb-4">
+            <button
+              type="button"
+              data-category="boxes"
+              onclick="window.zumiSelectCategory('boxes')"
+              class="category-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-berry bg-white shadow-sm transition-all cursor-pointer"
+            >
+              🎁 Боксы
+            </button>
+            <button
+              type="button"
+              data-category="scoops"
+              onclick="window.zumiSelectCategory('scoops')"
+              class="category-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-berry-muted transition-all cursor-pointer"
+            >
+              🥄 Скупы
+            </button>
+            <button
+              type="button"
+              data-category="kids"
+              onclick="window.zumiSelectCategory('kids')"
+              class="category-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-berry-muted transition-all cursor-pointer"
+            >
+              🧸 Детские
+            </button>
+          </div>
+
+          <!-- Контейнер карточек форматов -->
+          <div id="formatsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Шаг 2: Любимые цвета (до 3 оттенков) -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-cherry/15 shadow-soft mb-5">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-berry">
+                Шаг 2. Любимые цвета
+              </h3>
+              <p class="text-xs text-berry-muted mt-0.5">Можно выбрать до 3 оттенков</p>
+            </div>
+            <span id="colorsCounterBadge" class="text-xs font-bold text-cherry bg-cherry-soft px-3 py-1 rounded-full">
+              2 из 3
+            </span>
+          </div>
+
+          <div id="colorsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Шаг 3: Получение в Бишкеке и пожелания -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-cherry/15 shadow-soft mb-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-berry mb-4">
+            Шаг 3. Получение в Бишкеке и пожелания
+          </h3>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                data-delivery="delivery"
+                onclick="window.zumiSelectDelivery('delivery')"
+                class="delivery-tab p-3.5 rounded-2xl border-2 border-cherry bg-cream text-left transition-all cursor-pointer"
+              >
+                <div class="text-xs sm:text-sm font-bold text-berry">🚚 Доставка по Бишкеку</div>
+                <div class="text-[11px] text-berry-muted mt-0.5">Курьером / Яндекс Доставкой</div>
+              </button>
+
+              <button
+                type="button"
+                data-delivery="pickup"
+                onclick="window.zumiSelectDelivery('pickup')"
+                class="delivery-tab p-3.5 rounded-2xl border-2 border-transparent bg-cream-warm text-left transition-all cursor-pointer"
+              >
+                <div class="text-xs sm:text-sm font-bold text-berry">📍 Самовывоз</div>
+                <div class="text-[11px] text-berry-muted mt-0.5">Забрать в Бишкеке</div>
+              </button>
+            </div>
+
+            <!-- Поле адреса для доставки -->
+            <div id="addressFieldBlock">
+              <label for="deliveryAddressInput" class="block text-xs font-semibold text-berry-muted mb-1.5">
+                Адрес доставки в Бишкеке (улица, дом / ориентир)
+              </label>
+              <input
+                type="text"
+                id="deliveryAddressInput"
+                oninput="window.zumiUpdateSummary()"
+                placeholder="Например: ул. Киевская 114 или мкр. Джал"
+                class="w-full rounded-2xl border border-cherry/20 bg-cream px-3.5 py-2.5 text-sm text-berry placeholder:text-berry-muted/60 focus:outline-none focus:border-cherry focus:bg-white transition-colors"
+              />
+            </div>
+
+            <!-- Необязательное поле пожеланий -->
+            <div>
+              <label for="wishTextarea" class="block text-xs font-semibold text-berry-muted mb-1.5">
+                Пожелания к боксу (необязательно)
+              </label>
+              <textarea
+                id="wishTextarea"
+                rows="2"
+                oninput="window.zumiUpdateSummary()"
+                placeholder="Например: подарок подруге, побольше милой канцелярии..."
+                class="w-full rounded-2xl border border-cherry/20 bg-cream px-3.5 py-2.5 text-sm text-berry placeholder:text-berry-muted/60 focus:outline-none focus:border-cherry focus:bg-white transition-colors"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сводка заказа и отправка в WhatsApp -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-cherry/25 shadow-soft">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-cherry/10">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-cherry">Ваш выбор</span>
+              <h3 id="summaryTitleText" class="text-base sm:text-lg font-extrabold text-berry mt-0.5">
+                Боксы • Бокс M (~7–8 предметов)
+              </h3>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[11px] text-berry-muted">Итого</div>
+              <div id="summaryPriceText" class="text-2xl sm:text-3xl font-extrabold text-cherry">
+                1 299 сом
+              </div>
+            </div>
+          </div>
+
+          <div id="summaryBadgesRow" class="mt-3.5 flex flex-wrap gap-1.5 text-xs"></div>
+
+          <div class="mt-4 rounded-2xl bg-cream p-3.5 border border-cherry/15">
+            <div class="text-[11px] font-bold text-berry-muted mb-1.5">
+              Сообщение для WhatsApp:
+            </div>
+            <pre id="whatsappPreviewBox" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-berry leading-relaxed"></pre>
+          </div>
+
+          <!-- Кнопки действия с прямыми onclick -->
+          <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="button"
+              onclick="window.zumiOrderWhatsApp()"
+              class="flex-1 inline-flex items-center justify-center gap-2.5 rounded-full bg-whatsapp hover:bg-whatsapp-dark active:scale-[0.98] text-white font-bold text-base px-6 py-4 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
+            >
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.9-9.88 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Заказать в WhatsApp</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="window.zumiCopyOrderText()"
+              class="inline-flex items-center justify-center rounded-full bg-cream-warm hover:bg-cherry-soft active:scale-[0.98] text-berry font-bold text-xs sm:text-sm px-5 py-3.5 border border-cherry/20 transition-all cursor-pointer"
+            >
+              Скопировать текст
+            </button>
+          </div>
+
+          <!-- Встроенное уведомление (без alert) -->
+          <div
+            id="statusMessageBox"
+            class="hidden mt-3.5 rounded-2xl bg-cherry-soft border border-cherry/25 p-3.5 text-xs sm:text-sm text-berry"
+            role="status"
+          ></div>
+
+          <!-- Раскрывающийся блок настройки номера WhatsApp магазина -->
+          <div class="mt-4 pt-3 border-t border-cherry/10">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-berry-muted">
+              <span>WhatsApp магазина: <strong id="shopPhoneLabel" class="text-berry">+996 702 812 194</strong></span>
+              <button
+                type="button"
+                onclick="window.zumiTogglePhoneSettings()"
+                class="font-bold text-cherry hover:text-cherry-dark underline underline-offset-2 cursor-pointer"
+              >
+                Настроить номер WhatsApp магазина
+              </button>
+            </div>
+
+            <div id="phoneSettingsDrawer" class="hidden mt-2.5 p-3 rounded-2xl bg-cream border border-cherry/15">
+              <label for="shopPhoneField" class="block text-[11px] font-semibold text-berry mb-1">
+                Номер магазина в формате 996XXXXXXXXX
+              </label>
+              <div class="flex gap-2">
+                <input
+                  type="tel"
+                  id="shopPhoneField"
+                  value="996702812194"
+                  placeholder="996702812194"
+                  class="flex-1 rounded-xl border border-cherry/25 bg-white px-3 py-1.5 text-xs sm:text-sm text-berry focus:outline-none focus:border-cherry"
+                />
+                <button
+                  type="button"
+                  onclick="window.zumiSaveShopPhone()"
+                  class="rounded-xl bg-cherry hover:bg-cherry-dark text-white text-xs font-bold px-3.5 py-1.5 transition-colors cursor-pointer"
+                >
+                  Сохранить
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок Частые вопросы (FAQ) -->
+    <section id="faq" class="py-10 sm:py-14 px-4 sm:px-6 bg-cream border-t border-cherry/10">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-7">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em] text-cherry bg-cherry-soft px-3.5 py-1 rounded-full mb-2">
+            Ответы на вопросы
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-berry tracking-tight">
+            Частые вопросы (FAQ)
+          </h2>
+          <p class="mt-1.5 text-sm text-berry-muted">
+            Всё о наполнении, доставке и оплате в Бишкеке
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Вопрос 1 -->
+          <div class="bg-white rounded-3xl border border-cherry/15 shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onclick="window.toggleFaq(0)"
+              aria-expanded="true"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm sm:text-base text-berry hover:text-cherry transition-colors cursor-pointer"
+            >
+              <span>Что именно попадается внутри бокса или скупа?</span>
+              <span id="faq-icon-0" class="w-7 h-7 rounded-full bg-cherry-soft text-cherry font-extrabold text-base flex items-center justify-center shrink-0 transition-transform">
+                −
+              </span>
+            </button>
+            <div id="faq-answer-0" class="px-5 pb-4 text-xs sm:text-sm text-berry-muted leading-relaxed border-t border-cherry/10 pt-3">
+              Эстетичная канцелярия: блокноты, ручки, стикерпаки, закладки, скотчи, а также милые аксессуары: косметички, заколки, зеркальца, значки и приятные мелочи в выбранной палитре. Наполнение всегда остаётся сюрпризом.
+            </div>
+          </div>
+
+          <!-- Вопрос 2 -->
+          <div class="bg-white rounded-3xl border border-cherry/15 shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onclick="window.toggleFaq(1)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm sm:text-base text-berry hover:text-cherry transition-colors cursor-pointer"
+            >
+              <span>Чем «Боксы» отличаются от «Скупов»?</span>
+              <span id="faq-icon-1" class="w-7 h-7 rounded-full bg-cherry-soft text-cherry font-extrabold text-base flex items-center justify-center shrink-0 transition-transform">
+                +
+              </span>
+            </button>
+            <div id="faq-answer-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-berry-muted leading-relaxed border-t border-cherry/10 pt-3">
+              В «Боксах» мы вручную подбираем сбалансированный набор предметов под размер S, M или L. В «Скупах» наполнение зачерпывается специальной ложкой из общего микса сюрпризов — от 1 до 4 ложек на выбор.
+            </div>
+          </div>
+
+          <!-- Вопрос 3 -->
+          <div class="bg-white rounded-3xl border border-cherry/15 shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onclick="window.toggleFaq(2)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm sm:text-base text-berry hover:text-cherry transition-colors cursor-pointer"
+            >
+              <span>Можно ли выбрать цвета, но сохранить эффект сюрприза?</span>
+              <span id="faq-icon-2" class="w-7 h-7 rounded-full bg-cherry-soft text-cherry font-extrabold text-base flex items-center justify-center shrink-0 transition-transform">
+                +
+              </span>
+            </button>
+            <div id="faq-answer-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-berry-muted leading-relaxed border-t border-cherry/10 pt-3">
+              Да! Вы выбираете от 1 до 3 любимых оттенков или вариант «На вкус ZUMI», а конкретные предметы мы подбираем сами, чтобы распаковка действительно удивила.
+            </div>
+          </div>
+
+          <!-- Вопрос 4 -->
+          <div class="bg-white rounded-3xl border border-cherry/15 shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onclick="window.toggleFaq(3)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm sm:text-base text-berry hover:text-cherry transition-colors cursor-pointer"
+            >
+              <span>Как работает доставка по Бишкеку и сколько времени занимает сборка?</span>
+              <span id="faq-icon-3" class="w-7 h-7 rounded-full bg-cherry-soft text-cherry font-extrabold text-base flex items-center justify-center shrink-0 transition-transform">
+                +
+              </span>
+            </button>
+            <div id="faq-answer-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-berry-muted leading-relaxed border-t border-cherry/10 pt-3">
+              Сборка занимает 1–2 дня. По Бишкеку отправляем курьером Яндекс / по тарифу такси или отдаём самовывозом — точное время и адрес согласуем в WhatsApp после оформления.
+            </div>
+          </div>
+
+          <!-- Вопрос 5 -->
+          <div class="bg-white rounded-3xl border border-cherry/15 shadow-soft overflow-hidden">
+            <button
+              type="button"
+              onclick="window.toggleFaq(4)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm sm:text-base text-berry hover:text-cherry transition-colors cursor-pointer"
+            >
+              <span>Как происходит оплата заказа?</span>
+              <span id="faq-icon-4" class="w-7 h-7 rounded-full bg-cherry-soft text-cherry font-extrabold text-base flex items-center justify-center shrink-0 transition-transform">
+                +
+              </span>
+            </button>
+            <div id="faq-answer-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-berry-muted leading-relaxed border-t border-cherry/10 pt-3">
+              После нажатия кнопки «Заказать в WhatsApp» мы подтвердим детали в чате и отправим реквизиты/QR для оплаты (МБанк / О!Деньги / Элкарт), после чего сразу начнём собирать ваш бокс.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="bg-cream-warm py-8 px-4 sm:px-6 border-t border-cherry/10 text-center pb-24 sm:pb-10">
+    <div class="max-w-2xl mx-auto">
+      <div class="font-serif text-xl font-extrabold text-cherry">ZUMI</div>
+      <p class="mt-1 text-xs text-berry-muted">
+        Подарочные сюрприз-боксы и скупы • Бишкек
+      </p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно «Как рождается сюрприз» -->
+  <div
+    id="storyModal"
+    onclick="if (event.target === this) window.zumiCloseStoryModal()"
+    class="hidden fixed inset-0 z-50 bg-berry/50 backdrop-blur-sm p-4 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="storyModalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-cherry/20 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="window.zumiCloseStoryModal()"
+        aria-label="Закрыть окно"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-warm hover:bg-cherry-soft text-berry font-bold flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-cherry bg-cherry-soft px-3 py-1 rounded-full mb-2">
+        Закулисье ZUMI
+      </span>
+      <h3 id="storyModalTitle" class="text-xl font-extrabold text-berry">
+        Как рождается сюрприз
+      </h3>
+
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-berry-muted leading-relaxed">
+        <p>
+          <strong class="text-berry">1. Подбираем палитру:</strong> вы выбираете до трёх любимых оттенков, а мы собираем предметы в единой эстетичной гамме.
+        </p>
+        <p>
+          <strong class="text-berry">2. Наполняем с душой:</strong> внутри — красивая канцелярия, аксессуары, стикеры, милые детали для настроения и фирменная упаковка.
+        </p>
+        <p>
+          <strong class="text-berry">3. Сюрприз в каждом заказе:</strong> состав не повторяется точь-в-точь, поэтому распаковка всегда дарит эффект настоящего подарка.
+        </p>
+      </div>
+
+      <div class="mt-5 flex gap-2">
+        <button
+          type="button"
+          onclick="window.zumiCloseStoryModal(); window.zumiScrollToBuilder();"
+          class="flex-1 rounded-full bg-cherry hover:bg-cherry-dark text-white font-bold text-sm py-3 shadow-cherry transition-all cursor-pointer"
+        >
+          Перейти к сборке →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижняя плашка cookies (полностью скрывается по клику на «Понятно») -->
+  <div
+    id="cookieBanner"
+    class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-md z-40 bg-white rounded-3xl p-4 border border-cherry/20 shadow-soft flex items-center justify-between gap-3"
+  >
+    <div class="text-xs text-berry-muted leading-snug">
+      <span class="font-bold text-berry block">🍪 Используем необходимые cookies</span>
+      <span>Они нужны для удобной работы формы.</span>
+    </div>
+    <button
+      type="button"
+      onclick="window.zumiDismissCookies()"
+      class="shrink-0 rounded-full bg-cherry hover:bg-cherry-dark active:scale-[0.97] text-white text-xs font-bold px-4 py-2.5 shadow-cherry transition-all cursor-pointer"
+    >
+      Понятно
+    </button>
+  </div>
+
+  <!-- Весь JavaScript размещён в самом конце перед </body> с прямыми глобальными функциями -->
+  <script>
+    (function () {
+      var DEFAULT_PHONE = '996702812194';
+
+      var CATEGORY_LABELS = {
+        boxes: 'Боксы',
+        scoops: 'Скупы',
+        kids: 'Детские'
+      };
+
+      var FORMATS_DATA = {
+        boxes: [
+          {
+            id: 'box-s',
+            name: 'Бокс S',
+            itemsCount: '~5–6 предметов',
+            price: 1099,
+            desc: 'Эстетичная канцелярия и милые аксессуары в выбранных тонах'
+          },
+          {
+            id: 'box-m',
+            name: 'Бокс M',
+            itemsCount: '~7–8 предметов',
+            price: 1299,
+            desc: 'Больше канцелярии, стикеры, аксессуары и приятные мелочи'
+          },
+          {
+            id: 'box-l',
+            name: 'Бокс L',
+            itemsCount: '~10–12 предметов',
+            price: 1899,
+            desc: 'Макси-набор с крупными позициями, канцелярией и аксессуарами'
+          }
+        ],
+        scoops: [
+          {
+            id: 'scoop-1',
+            name: '1 ложка',
+            itemsCount: '~5–6 предметов',
+            price: 1099,
+            desc: '1 полный зачерп с миксом канцелярии и аксессуаров'
+          },
+          {
+            id: 'scoop-2',
+            name: '2 ложки',
+            itemsCount: '~9–11 предметов',
+            price: 1790,
+            desc: 'Два полных зачерпа с разнообразным наполнением'
+          },
+          {
+            id: 'scoop-3',
+            name: '3 ложки',
+            itemsCount: '~13–16 предметов',
+            price: 2490,
+            desc: 'Три зачерпа с крупными и мелкими сюрпризами'
+          },
+          {
+            id: 'scoop-4',
+            name: '4 ложки',
+            itemsCount: '~17–20 предметов',
+            price: 3090,
+            desc: 'Максимальный объём из 4 ложек в большой подарочной коробке'
+          }
+        ],
+        kids: [
+          {
+            id: 'kids-1',
+            name: 'Детский: 1 ложка',
+            itemsCount: '~5–6 предметов',
+            price: 999,
+            desc: 'Яркая милая канцелярия, наклейки и игрушки-сюрпризы'
+          },
+          {
+            id: 'kids-2',
+            name: 'Детский: 2 ложки',
+            itemsCount: '~9–11 предметов',
+            price: 1599,
+            desc: 'Две ложки с детской канцелярией и милыми мелочами'
+          },
+          {
+            id: 'kids-3',
+            name: 'Детский: 3 ложки',
+            itemsCount: '~13–15 предметов',
+            price: 2099,
+            desc: 'Большой детский бокс из трёх ложек для яркого подарка'
+          }
+        ]
+      };
+
+      var COLORS_DATA = [
+        { id: 'pink', label: 'Розовый', dot: '#F472B6' },
+        { id: 'cream', label: 'Кремовый', dot: '#F5E4D7' },
+        { id: 'lilac', label: 'Сиреневый', dot: '#C4B5FD' },
+        { id: 'blue', label: 'Голубой', dot: '#93C5FD' },
+        { id: 'cherry', label: 'Вишнёвый', dot: '#C84B70' },
+        { id: 'zumi-taste', label: 'На вкус ZUMI', dot: 'linear-gradient(135deg, #C84B70 0%, #F5E4D7 50%, #C4B5FD 100%)' }
+      ];
+
+      var PRESETS_DATA = {
+        cherryLatte: {
+          name: 'Вишнёвый латте',
+          badgeBg: '#FBE8EE',
+          badgeText: '#C84B70',
+          lid1: '#FBE8EE',
+          lid2: '#F3C1D0',
+          lidStroke: '#DF9BB0',
+          lidFold: '#E38FA8',
+          logo: '#C84B70',
+          botanicalLeaf: '#F472B6',
+          tissueFill: '#FFFDFB',
+          tissueStroke: '#F2C1CE',
+          notebookCover: '#FFF3F6',
+          notebookStroke: '#E3A1B3',
+          nbDots: ['#C84B70', '#D97706', '#F472B6'],
+          pouchBody: '#FBE8EE',
+          pouchStroke: '#E09AB0',
+          pouchZipper: '#C84B70',
+          pouchHeart: '#C84B70',
+          pen1Body: '#F472B6',
+          pen1Top: '#C84B70',
+          pen2Body: '#FDE68A',
+          pen2Top: '#D97706',
+          mirrorOuter: '#FCE7F3',
+          mirrorStroke: '#E3A1B3',
+          stickerCard: '#FFF7ED',
+          stickerDot: '#C84B70',
+          stickerTag: '#FBCFE8',
+          body1: '#F8D7E2',
+          body2: '#ECA6BC',
+          bodyRim: '#FAD0DC',
+          bodyStroke: '#DC8EA5',
+          beads: ['#C84B70', '#F9A8D4', '#E38FA8']
+        },
+        softLavender: {
+          name: 'Нежная лаванда',
+          badgeBg: '#F3E8FF',
+          badgeText: '#7C3AED',
+          lid1: '#F5F0FF',
+          lid2: '#DDD6FE',
+          lidStroke: '#C4B5FD',
+          lidFold: '#C4B5FD',
+          logo: '#7C3AED',
+          botanicalLeaf: '#A78BFA',
+          tissueFill: '#FDFCFF',
+          tissueStroke: '#DDD6FE',
+          notebookCover: '#F5F3FF',
+          notebookStroke: '#C4B5FD',
+          nbDots: ['#7C3AED', '#60A5FA', '#C084FC'],
+          pouchBody: '#EDE9FE',
+          pouchStroke: '#C4B5FD',
+          pouchZipper: '#8B5CF6',
+          pouchHeart: '#7C3AED',
+          pen1Body: '#C4B5FD',
+          pen1Top: '#7C3AED',
+          pen2Body: '#BAE6FD',
+          pen2Top: '#3B82F6',
+          mirrorOuter: '#EDE9FE',
+          mirrorStroke: '#C4B5FD',
+          stickerCard: '#F8FAFC',
+          stickerDot: '#8B5CF6',
+          stickerTag: '#DDD6FE',
+          body1: '#EAE4FF',
+          body2: '#C7B8FA',
+          bodyRim: '#E2DAFF',
+          bodyStroke: '#B39EF5',
+          beads: ['#8B5CF6', '#93C5FD', '#C4B5FD']
+        },
+        strawberryCream: {
+          name: 'Клубничный крем',
+          badgeBg: '#FCE7F3',
+          badgeText: '#DB2777',
+          lid1: '#FFF1F5',
+          lid2: '#FBCFE8',
+          lidStroke: '#F472B6',
+          lidFold: '#F9A8D4',
+          logo: '#DB2777',
+          botanicalLeaf: '#FB7185',
+          tissueFill: '#FFFDF9',
+          tissueStroke: '#FBCFE8',
+          notebookCover: '#FFF5F7',
+          notebookStroke: '#F9A8D4',
+          nbDots: ['#EC4899', '#FB7185', '#FBBF24'],
+          pouchBody: '#FCE7F3',
+          pouchStroke: '#F472B6',
+          pouchZipper: '#EC4899',
+          pouchHeart: '#EC4899',
+          pen1Body: '#F9A8D4',
+          pen1Top: '#DB2777',
+          pen2Body: '#FEF3C7',
+          pen2Top: '#F59E0B',
+          mirrorOuter: '#FFF1F2',
+          mirrorStroke: '#FDA4AF',
+          stickerCard: '#FFFBEB',
+          stickerDot: '#EC4899',
+          stickerTag: '#FDE68A',
+          body1: '#FCE1EC',
+          body2: '#F7B2CE',
+          bodyRim: '#FDE8F1',
+          bodyStroke: '#F094B8',
+          beads: ['#EC4899', '#FDE68A', '#F9A8D4']
+        }
+      };
+
+      var state = {
+        category: 'boxes',
+        formatId: 'box-m',
+        colors: ['pink', 'cream'],
+        delivery: 'delivery',
+        shopPhone: DEFAULT_PHONE
+      };
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {}
+      }
+
+      function formatSom(num) {
+        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' сом';
+      }
+
+      function formatPhoneHuman(digits) {
+        if (digits && digits.length === 12 && digits.indexOf('996') === 0) {
+          return '+996 ' + digits.slice(3, 6) + ' ' + digits.slice(6, 9) + ' ' + digits.slice(9, 12);
+        }
+        return '+' + digits;
+      }
+
+      function getSelectedFormat() {
+        var list = FORMATS_DATA[state.category] || FORMATS_DATA.boxes;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === state.formatId) return list[i];
+        }
+        return list[0];
+      }
+
+      function showStatus(htmlText, isWarning) {
+        var box = document.getElementById('statusMessageBox');
+        if (!box) return;
+        box.innerHTML = htmlText;
+        box.classList.remove('hidden', 'bg-cherry-soft', 'bg-amber-50', 'border-cherry/25', 'border-amber-300');
+        if (isWarning) {
+          box.classList.add('bg-amber-50', 'border-amber-300');
+        } else {
+          box.classList.add('bg-cherry-soft', 'border-cherry/25');
+        }
+      }
+
+      function hideStatus() {
+        var box = document.getElementById('statusMessageBox');
+        if (box) box.classList.add('hidden');
+      }
+
+      function renderFormatsList() {
+        var container = document.getElementById('formatsContainer');
+        if (!container) return;
+        var list = FORMATS_DATA[state.category] || FORMATS_DATA.boxes;
+
+        var exists = false;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === state.formatId) {
+            exists = true;
+            break;
+          }
+        }
+        if (!exists && list.length > 0) {
+          state.formatId = list[0].id;
+        }
+
+        var html = '';
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          var isSelected = item.id === state.formatId;
+          var cardClass = isSelected
+            ? 'border-cherry bg-cream shadow-sm'
+            : 'border-transparent bg-cream-warm hover:border-cherry/35';
+          var priceClass = isSelected ? 'text-cherry' : 'text-berry';
+
+          html +=
+            '<button type="button" onclick="window.zumiSelectFormat(\'' + item.id + '\')" ' +
+            'class="flex items-start justify-between gap-3 p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer ' + cardClass + '">' +
+              '<div>' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="font-bold text-sm sm:text-base text-berry">' + item.name + '</span>' +
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-cherry-soft text-cherry">' + item.itemsCount + '</span>' +
+                '</div>' +
+                '<div class="text-xs text-berry-muted mt-1 leading-snug">' + item.desc + '</div>' +
+              '</div>' +
+              '<span class="shrink-0 font-extrabold text-sm sm:text-base ' + priceClass + '">' + formatSom(item.price) + '</span>' +
+            '</button>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderColorsList() {
+        var container = document.getElementById('colorsContainer');
+        if (!container) return;
+
+        var html = '';
+        for (var i = 0; i < COLORS_DATA.length; i++) {
+          var c = COLORS_DATA[i];
+          var isSelected = state.colors.indexOf(c.id) !== -1;
+          var btnClass = isSelected
+            ? 'border-cherry bg-cream shadow-sm'
+            : 'border-transparent bg-cream-warm hover:border-cherry/35';
+
+          html +=
+            '<button type="button" onclick="window.zumiToggleColor(\'' + c.id + '\')" ' +
+            'class="flex items-center gap-2.5 p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ' + btnClass + '">' +
+              '<span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: ' + c.dot + ';" aria-hidden="true"></span>' +
+              '<span class="text-xs sm:text-sm font-semibold text-berry leading-tight">' + c.label + '</span>' +
+            '</button>';
+        }
+        container.innerHTML = html;
+
+        var counter = document.getElementById('colorsCounterBadge');
+        if (counter) {
+          counter.textContent = state.colors.length + ' из 3';
+        }
+      }
+
+      function buildOrderText() {
+        var fmt = getSelectedFormat();
+        var catTitle = CATEGORY_LABELS[state.category] || 'Боксы';
+
+        var colorNames = [];
+        for (var i = 0; i < COLORS_DATA.length; i++) {
+          if (state.colors.indexOf(COLORS_DATA[i].id) !== -1) {
+            colorNames.push(COLORS_DATA[i].label);
+          }
+        }
+
+        var addrEl = document.getElementById('deliveryAddressInput');
+        var wishEl = document.getElementById('wishTextarea');
+        var addressVal = addrEl ? addrEl.value.trim() : '';
+        var wishVal = wishEl ? wishEl.value.trim() : '';
+
+        var deliveryLine = state.delivery === 'delivery'
+          ? 'Доставка по Бишкеку' + (addressVal ? ' (' + addressVal + ')' : '')
+          : 'Самовывоз (Бишкек)';
+
+        var lines = [
+          'Привет, ZUMI! Хочу оформить заказ:',
+          '',
+          '• Категория: ' + catTitle,
+          '• Формат: ' + (fmt ? fmt.name + ' (' + fmt.itemsCount + ')' : 'Не выбран'),
+          '• Цвета: ' + (colorNames.length ? colorNames.join(', ') : 'На вкус ZUMI'),
+          '• Получение: ' + deliveryLine
+        ];
+
+        if (wishVal) {
+          lines.push('• Пожелания: ' + wishVal);
+        }
+
+        lines.push('');
+        lines.push('Итого: ' + (fmt ? formatSom(fmt.price) : '0 сом'));
+
+        return lines.join('\n');
+      }
+
+      // Глобальные функции для прямых onclick в HTML
+      window.toggleFaq = function (idx) {
+        var answer = document.getElementById('faq-answer-' + idx);
+        var icon = document.getElementById('faq-icon-' + idx);
+        if (!answer) return;
+
+        var isHidden = answer.classList.contains('hidden');
+        var btn = answer.previousElementSibling;
+
+        if (isHidden) {
+          answer.classList.remove('hidden');
+          if (icon) icon.textContent = '−';
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        } else {
+          answer.classList.add('hidden');
+          if (icon) icon.textContent = '+';
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      window.zumiScrollToBuilder = function () {
+        var el = document.getElementById('builder');
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else if (el) {
+          window.location.hash = 'builder';
+        }
+      };
+
+      window.zumiOpenStoryModal = function () {
+        var modal = document.getElementById('storyModal');
+        if (modal) modal.classList.remove('hidden');
+      };
+
+      window.zumiCloseStoryModal = function () {
+        var modal = document.getElementById('storyModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.zumiDismissCookies = function () {
+        var banner = document.getElementById('cookieBanner');
+        if (banner) {
+          banner.style.display = 'none';
+        }
+        safeSetStorage('zumi_cookies_ok', '1');
+      };
+
+      window.zumiSelectPreset = function (presetKey) {
+        var p = PRESETS_DATA[presetKey] || PRESETS_DATA.cherryLatte;
+        var setAttr = function (id, attr, val) {
+          var node = document.getElementById(id);
+          if (node) node.setAttribute(attr, val);
+        };
+
+        setAttr('lidStop1', 'stop-color', p.lid1);
+        setAttr('lidStop2', 'stop-color', p.lid2);
+        setAttr('boxLidMain', 'stroke', p.lidStroke);
+        setAttr('boxLidFold', 'fill', p.lidFold);
+
+        setAttr('bodyStop1', 'stop-color', p.body1);
+        setAttr('bodyStop2', 'stop-color', p.body2);
+        setAttr('boxBodyMain', 'stroke', p.bodyStroke);
+        setAttr('boxBodyRim', 'fill', p.bodyRim);
+        setAttr('boxBodyRim', 'stroke', p.bodyStroke);
+
+        setAttr('lidLogoText', 'fill', p.logo);
+        setAttr('bodyLogoText', 'fill', p.logo);
+        setAttr('boxShadowEl', 'fill', p.logo);
+
+        var botanicals = document.getElementById('lidBotanicals');
+        if (botanicals) {
+          botanicals.setAttribute('stroke', p.logo);
+          var leaves = botanicals.querySelectorAll('ellipse');
+          for (var i = 0; i < leaves.length; i++) {
+            leaves[i].setAttribute('fill', p.botanicalLeaf);
+          }
+          var buds = botanicals.querySelectorAll('circle');
+          for (var j = 0; j < buds.length; j++) {
+            buds[j].setAttribute('fill', p.logo);
+          }
+        }
+
+        setAttr('tissuePaper', 'fill', p.tissueFill);
+        setAttr('tissuePaper', 'stroke', p.tissueStroke);
+
+        setAttr('notebookCover', 'fill', p.notebookCover);
+        setAttr('notebookCover', 'stroke', p.notebookStroke);
+        setAttr('nbDot1', 'fill', p.nbDots[0]);
+        setAttr('nbDot2', 'fill', p.nbDots[1]);
+        setAttr('nbDot3', 'fill', p.nbDots[2]);
+
+        setAttr('pouchBody', 'fill', p.pouchBody);
+        setAttr('pouchBody', 'stroke', p.pouchStroke);
+        setAttr('pouchZipper', 'stroke', p.pouchZipper);
+        setAttr('pouchHeart', 'fill', p.pouchHeart);
+
+        setAttr('pen1Body', 'fill', p.pen1Body);
+        setAttr('pen1Top', 'fill', p.pen1Top);
+        setAttr('pen2Body', 'fill', p.pen2Body);
+        setAttr('pen2Top', 'fill', p.pen2Top);
+
+        setAttr('mirrorOuter', 'fill', p.mirrorOuter);
+        setAttr('mirrorOuter', 'stroke', p.mirrorStroke);
+
+        setAttr('stickerCard', 'fill', p.stickerCard);
+        setAttr('stickerDot1', 'fill', p.stickerDot);
+        setAttr('stickerTag', 'fill', p.stickerTag);
+
+        setAttr('beadAccent1', 'fill', p.beads[0]);
+        setAttr('beadAccent2', 'fill', p.beads[1]);
+        setAttr('beadAccent3', 'fill', p.beads[2]);
+
+        var badge = document.getElementById('showcasePresetBadge');
+        if (badge) {
+          badge.textContent = p.name;
+          badge.style.backgroundColor = p.badgeBg;
+          badge.style.color = p.badgeText;
+        }
+
+        var buttons = document.querySelectorAll('.preset-btn');
+        for (var k = 0; k < buttons.length; k++) {
+          var btn = buttons[k];
+          var active = btn.getAttribute('data-preset') === presetKey;
+          if (active) {
+            btn.classList.add('border-cherry', 'bg-cherry-soft', 'text-cherry', 'shadow-sm');
+            btn.classList.remove('border-cherry/15', 'bg-white', 'text-berry-muted');
+          } else {
+            btn.classList.remove('border-cherry', 'bg-cherry-soft', 'text-cherry', 'shadow-sm');
+            btn.classList.add('border-cherry/15', 'bg-white', 'text-berry-muted');
+          }
+        }
+      };
+
+      window.zumiSelectCategory = function (catKey) {
+        state.category = catKey;
+        var tabs = document.querySelectorAll('.category-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var tab = tabs[i];
+          var active = tab.getAttribute('data-category') === catKey;
+          if (active) {
+            tab.classList.add('bg-white', 'text-berry', 'shadow-sm');
+            tab.classList.remove('text-berry-muted');
+          } else {
+            tab.classList.remove('bg-white', 'text-berry', 'shadow-sm');
+            tab.classList.add('text-berry-muted');
+          }
+        }
+        renderFormatsList();
+        window.zumiUpdateSummary();
+      };
+
+      window.zumiSelectFormat = function (fmtId) {
+        state.formatId = fmtId;
+        renderFormatsList();
+        window.zumiUpdateSummary();
+      };
+
+      window.zumiToggleColor = function (colorId) {
+        var idx = state.colors.indexOf(colorId);
+        if (idx !== -1) {
+          if (state.colors.length > 1) {
+            state.colors.splice(idx, 1);
+          }
+          hideStatus();
+        } else {
+          if (state.colors.length >= 3) {
+            showStatus('Можно выбрать максимум <strong>3 оттенка</strong>. Нажмите на один из выбранных, чтобы заменить.', true);
+            return;
+          }
+          state.colors.push(colorId);
+          hideStatus();
+        }
+        renderColorsList();
+        window.zumiUpdateSummary();
+      };
+
+      window.zumiSelectDelivery = function (mode) {
+        state.delivery = mode;
+        var tabs = document.querySelectorAll('.delivery-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var tab = tabs[i];
+          var active = tab.getAttribute('data-delivery') === mode;
+          if (active) {
+            tab.classList.add('border-cherry', 'bg-cream');
+            tab.classList.remove('border-transparent', 'bg-cream-warm');
+          } else {
+            tab.classList.remove('border-cherry', 'bg-cream');
+            tab.classList.add('border-transparent', 'bg-cream-warm');
+          }
+        }
+
+        var addrBlock = document.getElementById('addressFieldBlock');
+        if (addrBlock) {
+          if (mode === 'delivery') {
+            addrBlock.classList.remove('hidden');
+          } else {
+            addrBlock.classList.add('hidden');
+          }
+        }
+        window.zumiUpdateSummary();
+      };
+
+      window.zumiUpdateSummary = function () {
+        var fmt = getSelectedFormat();
+        var catTitle = CATEGORY_LABELS[state.category] || 'Боксы';
+
+        var titleEl = document.getElementById('summaryTitleText');
+        if (titleEl) {
+          titleEl.textContent = catTitle + ' • ' + (fmt ? fmt.name + ' (' + fmt.itemsCount + ')' : 'Формат');
+        }
+
+        var priceEl = document.getElementById('summaryPriceText');
+        if (priceEl) {
+          priceEl.textContent = fmt ? formatSom(fmt.price) : '0 сом';
+        }
+
+        var previewEl = document.getElementById('whatsappPreviewBox');
+        if (previewEl) {
+          previewEl.textContent = buildOrderText();
+        }
+
+        var badgesRow = document.getElementById('summaryBadgesRow');
+        if (badgesRow) {
+          var colorNames = [];
+          for (var i = 0; i < COLORS_DATA.length; i++) {
+            if (state.colors.indexOf(COLORS_DATA[i].id) !== -1) {
+              colorNames.push(COLORS_DATA[i].label);
+            }
+          }
+          var deliveryTag = state.delivery === 'delivery' ? 'Доставка по Бишкеку' : 'Самовывоз';
+          var tags = [];
+          if (fmt && fmt.itemsCount) {
+            tags.push(fmt.itemsCount);
+          }
+          tags.push(colorNames.join(', '));
+          tags.push(deliveryTag);
+
+          var badgesHtml = '';
+          for (var j = 0; j < tags.length; j++) {
+            badgesHtml += '<span class="inline-flex items-center px-3 py-1 rounded-full bg-cherry-soft text-berry font-semibold">' + tags[j] + '</span>';
+          }
+          badgesRow.innerHTML = badgesHtml;
+        }
+      };
+
+      window.zumiTogglePhoneSettings = function () {
+        var drawer = document.getElementById('phoneSettingsDrawer');
+        if (drawer) drawer.classList.toggle('hidden');
+      };
+
+      window.zumiSaveShopPhone = function () {
+        var input = document.getElementById('shopPhoneField');
+        if (!input) return;
+        var digits = input.value.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 15) {
+          showStatus('Введите корректный номер в формате <strong>996700123456</strong>.', true);
+          return;
+        }
+        state.shopPhone = digits;
+        input.value = digits;
+        safeSetStorage('zumi_shop_whatsapp', digits);
+
+        var label = document.getElementById('shopPhoneLabel');
+        if (label) label.textContent = formatPhoneHuman(digits);
+
+        var drawer = document.getElementById('phoneSettingsDrawer');
+        if (drawer) drawer.classList.add('hidden');
+
+        showStatus('Номер WhatsApp магазина обновлён: <strong>' + formatPhoneHuman(digits) + '</strong>.', false);
+      };
+
+      window.zumiOrderWhatsApp = function () {
+        var fmt = getSelectedFormat();
+        if (!fmt) {
+          showStatus('Пожалуйста, выберите формат бокса или скупа.', true);
+          return;
+        }
+
+        var phoneDigits = (state.shopPhone || DEFAULT_PHONE).replace(/\D/g, '');
+        var msg = buildOrderText();
+        var url = 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(msg);
+
+        var win = window.open(url, '_blank');
+        if (!win) {
+          window.location.href = url;
+        }
+        showStatus('Открываем WhatsApp для оформления заказа <strong>«' + fmt.name + '» (' + formatSom(fmt.price) + ')</strong>.', false);
+      };
+
+      window.zumiCopyOrderText = function () {
+        var text = buildOrderText();
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showStatus('<strong>Текст заказа скопирован!</strong> Вставьте его в WhatsApp или Instagram Direct.', false);
+        } catch (e) {
+          showStatus('Выделите текст заказа в рамке выше и скопируйте вручную.', true);
+        }
+      };
+
+      // Первичная инициализация интерфейса
+      var savedPhone = safeGetStorage('zumi_shop_whatsapp');
+      if (savedPhone && /^\d{10,15}$/.test(savedPhone) && savedPhone !== '996700000000') {
+        state.shopPhone = savedPhone;
+      } else {
+        state.shopPhone = DEFAULT_PHONE;
+      }
+
+      var phoneField = document.getElementById('shopPhoneField');
+      if (phoneField) phoneField.value = state.shopPhone;
+
+      var phoneLabel = document.getElementById('shopPhoneLabel');
+      if (phoneLabel) phoneLabel.textContent = formatPhoneHuman(state.shopPhone);
+
+      if (safeGetStorage('zumi_cookies_ok') === '1') {
+        var banner = document.getElementById('cookieBanner');
+        if (banner) banner.style.display = 'none';
+      }
+
+      renderFormatsList();
+      renderColorsList();
+      window.zumiUpdateSummary();
+      window.zumiSelectPreset('cherryLatte');
+    })();
+  </script>
+</body>
+</html>
